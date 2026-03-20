@@ -2,7 +2,6 @@ package leiphotos.domain.core;
 
 import java.io.File;
 import java.time.LocalDateTime;
-import java.time.ZoneId;
 import java.util.Optional;
 
 import leiphotos.domain.facade.GPSCoordinates;
