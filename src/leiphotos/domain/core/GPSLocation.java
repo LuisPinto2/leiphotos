@@ -1,55 +1,33 @@
 package leiphotos.domain.core;
 
-import java.beans.BeanProperty;
-
 import leiphotos.domain.facade.GPSCoordinates;
+import leiphotos.utils.RegExpMatchable;
 
-/**
- * Implementação da interface GPSCoordinates para armazenar a
- * localização de uma foto
- */
-public class GPSLocation implements GPSCoordinates {
-
-    private final double latitude;
-    private final double longitude;
+public record GPSLocation(double latitude, double longitude, String description)
+        implements GPSCoordinates, RegExpMatchable {
 
     /**
-     * Construtor da classe GPSLocation
-     * 
-     * @param latitude  A latitude em graus decimais
-     * @param longitude A longitude em graus decimais
-     * @requires latitude >= -90.0 && latitdude <= 90.0
+     * @requires latitude >= -90.0 && latitude <= 90.0
      * @requires longitude >= -180.0 && longitude <= 180.0
+     * @requires description != null
      */
-    public GPSLocation(double latitdude, double longitude) {
-        this.latitude = latitdude;
-        this.longitude = longitude;
+    public GPSLocation {
+        if (description == null) {
+            throw new IllegalArgumentException("A descrição não pode ser nula.");
+        }
+        if (latitude < -90 || latitude > 90) {
+            throw new IllegalArgumentException("Latitude inválida. O valor deve estar contido entre -90 e 90.");
+        }
+        if (longitude < -180 || longitude > 180) {
+            throw new IllegalArgumentException("Longitude inválida. O valor deve estar contido entre -180 e 180.");
+        }
     }
 
-    /**
-     * @return O valor da latitude guardado
-     * @ensures \result >= -90.0 && \result <= 90.0
-     */
     @Override
-    public double latitude() {
-        return this.latitude;
-    }
-
-    /**
-     * @return O valor da longitude guardado
-     * @ensures \result >= -180.0 && \result <= 180.0
-     */
-    @Override
-    public double longitude() {
-        return this.latitude;
-    }
-
-    /**
-     * @return A representação textual das coordenadas GPS
-     * @ensures \result != null
-     */
-    @Override
-    public String toString() {
-        return ("Lat:" + latitude + " Long:" + longitude);
+    public boolean matches(String regexp) {
+        if (regexp == null) {
+            throw new IllegalArgumentException("A expressão regular não pode ser nula.");
+        }
+        return description.matches(regexp);
     }
 }
