@@ -19,6 +19,12 @@ import leiphotos.utils.RegExpMatchable;
 public record PhotoMetadata(GPSCoordinates location, LocalDateTime date, String camera, String manufacturer)
         implements RegExpMatchable {
 
+    public PhotoMetadata {
+        if (date.isAfter(LocalDateTime.now())) {
+            throw new IllegalArgumentException("A data da fotografia não pode ser após a data atual.");
+        }
+    }
+
     @Override
     public boolean matches(String regexp) {
         return ((RegExpMatchable) location).matches(regexp) ||
