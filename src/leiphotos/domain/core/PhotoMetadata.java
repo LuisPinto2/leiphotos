@@ -1,8 +1,9 @@
 package leiphotos.domain.core;
 
+import java.time.LocalDateTime;
+
 import leiphotos.domain.facade.GPSCoordinates;
 import leiphotos.utils.RegExpMatchable;
-import java.util.Date;
 
 /**
  * Representa os metadados de uma fotografia, incluindo localização,
@@ -15,7 +16,7 @@ import java.util.Date;
  * @requires location != null && date != null && camera != null && manufacturer
  *           != null
  */
-public record PhotoMetadata(GPSCoordinates location, Date date, String camera, String manufacturer)
+public record PhotoMetadata(GPSCoordinates location, LocalDateTime date, String camera, String manufacturer)
         implements RegExpMatchable {
 
     @Override
