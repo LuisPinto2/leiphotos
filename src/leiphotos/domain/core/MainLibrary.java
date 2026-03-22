@@ -59,11 +59,14 @@ public class MainLibrary extends AbsSubject<PhotoLibraryEvent> implements Librar
      * 
      * @param photo A foto que foi alterada
      * @requires photo != null
+     * @return Se a alteração na foto foi notificada
      */
-    public void photoChanged(IPhoto photo) {
+    public boolean photoChanged(IPhoto photo) {
         if (photos.contains(photo)) {
             emitEvent(new PhotoLibraryEvent(photo, this));
+            return true;
         }
+        return false;
     }
 
     @Override
