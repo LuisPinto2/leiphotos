@@ -2,6 +2,7 @@ package leiphotos.domain.albums;
 
 import java.util.*;
 import leiphotos.domain.core.events.PhotoLibraryEvent;
+import leiphotos.domain.core.events.PhotoRemovedLibraryEvent;
 import leiphotos.domain.facade.IPhoto;
 
 public abstract class AAlbum implements IAlbum {
@@ -49,6 +50,16 @@ public abstract class AAlbum implements IAlbum {
 
     @Override
     public void processEvent(PhotoLibraryEvent e) {
-        if (e.is)
+        if (e instanceof PhotoRemovedLibraryEvent) {
+            // A foto foi apagada, remover do álbum
+            this.photos.remove(e.getPhoto());
+        }
+        /**
+         * Não se trata aqui caso seja added ou changed pois:
+         * Added: Não queremos que uma foto que acabou de ser tirada apareça no álbum
+         * Changed: A foto continua a ser a mesma, não precisa de ser adicionada
+         * É no entanto necessário fazer o removed pois:
+         * Removed: Se a foto é apagada do dispositivo não deve ficar no álbum
+         */
     }
 }
