@@ -16,6 +16,10 @@ public abstract class ATrashLibrary implements TrashLibrary {
         this.trashPhotos = new ArrayList<>();
     }
 
+    // Não implementa cleaningTime() nem clean() para não forçar
+    // todas as futuras possíveis lixeiras a adotar uma mesma maneira
+    // de limpar a lixeira
+
     protected abstract boolean cleaningTime();
 
     protected abstract void clean();

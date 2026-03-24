@@ -3,19 +3,19 @@ package leiphotos.domain.core;
 import java.util.*;
 import leiphotos.domain.facade.IPhoto;
 
-
 /**
- * Implementação que apaga fotos após X tempo no lixo.
- * A verificação só ocorre se já passou determinado tempo desde a última limpeza.
+ * Biblioteca de fotos recentemente eliminadas.
+ * Faz a limpeza automática com base num intervalo de tempo (20s).
  */
 public class RecentlyDeletedLibrary extends ATrashLibrary {
 
     private long lastCleanupTime;
     private final long checkInterval; // Tempo entre verificações
-    private final long maxPhotoAge;    // Tempo de vida da foto no lixo
+    private final long maxPhotoAge; // Tempo de vida da foto no lixo
     private final Map<IPhoto, Long> arrivalTimes;
 
     public RecentlyDeletedLibrary(long checkInterval, long maxPhotoAge) {
+        super();
         this.checkInterval = checkInterval;
         this.maxPhotoAge = maxPhotoAge;
         this.lastCleanupTime = System.currentTimeMillis();
@@ -24,8 +24,8 @@ public class RecentlyDeletedLibrary extends ATrashLibrary {
 
     @Override
     public boolean addPhoto(IPhoto photo) {
-        if (photo != null && !trashPhotos.contains(photo)) {
-            trashPhotos.add(photo);
+        // "Copiar" o comportamento do pai e adicionar o tempo
+        if (super.addPhoto(photo)) {
             arrivalTimes.put(photo, System.currentTimeMillis());
             return true;
         }
@@ -34,7 +34,8 @@ public class RecentlyDeletedLibrary extends ATrashLibrary {
 
     @Override
     public boolean deletePhoto(IPhoto photo) {
-        if (trashPhotos.remove(photo)) {
+        // "Copiar" o comportamento do pai e limpar o tempo
+        if (super.deletePhoto(photo)) {
             arrivalTimes.remove(photo);
             return true;
         }
@@ -42,40 +43,21 @@ public class RecentlyDeletedLibrary extends ATrashLibrary {
     }
 
     @Override
-    public int getNumberOfPhotos() {
-        return trashPhotos.size();
-    }
-
-    @Override
-    public Collection<IPhoto> getMatches(String regexp) {
-        List<IPhoto> matches = new ArrayList<>();
-        for (IPhoto p : trashPhotos) {
-            if (p.matches(regexp)) {
-                matches.add(p);
-            }
-        }
-        return matches;
-    }
-
-    // metodos do ATrashLibrary
-
-    @Override
     protected boolean cleaningTime() {
         long now = System.currentTimeMillis();
         return (now - lastCleanupTime) >= checkInterval;
     }
 
-
     @Override
     protected void clean() {
         long now = System.currentTimeMillis();
-    
         Iterator<IPhoto> it = trashPhotos.iterator();
+
         while (it.hasNext()) {
             IPhoto photo = it.next();
-            long addedAt = arrivalTimes.getOrDefault(photo, 0L);
-            
-            if ((now - addedAt) >= maxPhotoAge) {
+            Long addedAt = arrivalTimes.get(photo); // Usa Long (em vez de long) para poder comparar com null
+
+            if (addedAt != null && (now - addedAt) >= maxPhotoAge) {
                 it.remove();
                 arrivalTimes.remove(photo);
             }
