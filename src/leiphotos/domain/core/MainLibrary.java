@@ -29,16 +29,7 @@ public class MainLibrary extends AbsSubject<PhotoLibraryEvent> implements Librar
     public boolean addPhoto(IPhoto photo) {
         if (!photos.contains(photo)) {
             photos.add(photo);
-            // TODO: 1. MainLibrary está na package core e PhotoLibraryEvent está na package
-            // event
-            // Como o construtor da classe dada não é public o java não permite instanciá-la
-            // em MainLibrary
-            // Deve PhotoLibraryEvent ter um construtor public?
-            // TODO: 2. MainLibrary não tem dependência para PhotoLibraryEvent, só para
-            // AbsSubject<E>
-            // Devemos implementar MainLibrary como AbsSubject<Event> em vez de
-            // AbsSubject<PhotoLibraryEvent>?
-            emitEvent(new PhotoLibraryEvent(photo, this));
+            emitEvent(new PhotoAddedLibraryEvent(photo, this));
             return true;
         }
         return false;
@@ -48,7 +39,7 @@ public class MainLibrary extends AbsSubject<PhotoLibraryEvent> implements Librar
     public boolean deletePhoto(IPhoto photo) {
         if (photo != null && photos.contains(photo)) {
             photos.remove(photo);
-            emitEvent(new PhotoLibraryEvent(photo, this));
+            emitEvent(new PhotoRemovedLibraryEvent(photo, this));
             return true;
         }
         return false;
@@ -63,7 +54,7 @@ public class MainLibrary extends AbsSubject<PhotoLibraryEvent> implements Librar
      */
     public boolean photoChanged(IPhoto photo) {
         if (photos.contains(photo)) {
-            emitEvent(new PhotoLibraryEvent(photo, this));
+            emitEvent(new PhotoChangedLibraryEvent(photo, this));
             return true;
         }
         return false;
