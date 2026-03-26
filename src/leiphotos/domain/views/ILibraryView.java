@@ -12,27 +12,37 @@ public interface ILibraryView {
 
     /**
      * Permite definir o critério de ordenação usado na vista.
+     * 
      * @param c O comparador que define a ordem das fotos.
+     * @requires c != null
      */
     void setComparator(Comparator<IPhoto> c);
 
     /**
-     * Dá o número de fotos que pertencem à vista.
+     * Retorna o número de fotos que pertencem à vista atualmente.
+     * 
      * @return O total de fotos filtradas.
+     * @ensures \result >= 0
      */
     int numberOfPhotos();
 
     /**
-     * Dá as fotos na vista pela ordem determinada pelo critério de ordenação corrente.
+     * Retorna a lista de fotos pertencentes à vista pela ordem
+     * determinada pelo critério de ordenação corrente.
+     * 
      * @return Lista de fotos filtradas e ordenadas.
+     * @ensures \result != null
      */
     List<IPhoto> getPhotos();
 
     /**
-     * Dá as fotos na vista que fazem match com a expressão regular dada, 
+     * Retorna as fotos da vista que correspondem à expressão regular dada,
      * pela ordem determinada pelo critério de ordenação corrente.
-     * @param regexp A expressão regular para filtrar as fotos (ex: pelo nome).
-     * @return Lista de fotos que fazem match com a regexp.
+     * 
+     * @param regexp A expressão regular para filtrar as fotos
+     * @requires regexp != null
+     * @return Lista de fotos que fazem match com a regexp
+     * @ensures \result != null
      */
     List<IPhoto> getMatches(String regexp);
 }
