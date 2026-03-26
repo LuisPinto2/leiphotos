@@ -14,104 +14,111 @@ import leiphotos.domain.facade.GPSCoordinates;
 
 class PhotoTest {
 
-	@Test
-	void testCreatePhotoWithoutGPS() {
-		LocalDateTime expectedCapturedDate = LocalDateTime.of(2024, 1, 1, 0, 0);
-		PhotoMetadata meta = new PhotoMetadata(java.util.Optional.empty(), expectedCapturedDate, "test camara",
-				"test manufaturer");
-		File expectedFile = new File("test.jpg");
-		String expectedTitle = "Test Photo";
-		LocalDateTime expectedAddedDate = LocalDateTime.now();
-		Photo photo = new Photo(expectedTitle, expectedAddedDate, meta, expectedFile);
+    @Test
+    void testCreatePhotoWithoutGPS() {
+        LocalDateTime expectedCapturedDate = LocalDateTime.of(2024, 1, 1, 0, 0);
+        PhotoMetadata meta = new PhotoMetadata(java.util.Optional.empty(), expectedCapturedDate, "test camara",
+                "test manufaturer");
+        File expectedFile = new File("test.jpg");
+        String expectedTitle = "Test Photo";
+        LocalDateTime expectedAddedDate = LocalDateTime.now();
+        Photo photo = new Photo(expectedTitle, expectedAddedDate, meta, expectedFile);
 
-		LocalDateTime actualCapturedDate = photo.capturedDate();
-		assertEquals(expectedCapturedDate, actualCapturedDate);
+        LocalDateTime actualCapturedDate = photo.capturedDate();
+        assertEquals(expectedCapturedDate, actualCapturedDate);
 
-		LocalDateTime actualAddedDate = photo.addedDate();
-		assertEquals(expectedAddedDate, actualAddedDate);
+        LocalDateTime actualAddedDate = photo.addedDate();
+        assertEquals(expectedAddedDate, actualAddedDate);
 
-		boolean isFavourite = photo.isFavourite();
-		assertFalse(isFavourite);
+        boolean isFavourite = photo.isFavourite();
+        assertFalse(isFavourite);
 
-		String actualTitle = photo.title();
-		assertEquals(expectedTitle, actualTitle);
+        String actualTitle = photo.title();
+        assertEquals(expectedTitle, actualTitle);
 
-		Optional<? extends GPSCoordinates> actualPlace = photo.getPlace();
-		assertEquals(Optional.empty(), actualPlace);
-	}
+        Optional<? extends GPSCoordinates> actualPlace = photo.getPlace();
+        assertEquals(Optional.empty(), actualPlace);
+    }
 
-	@Test
-	void testCreatePhotoWithGPS() {
-		//COMPLETE METHOD
-	}
+    @Test
+    void testCreatePhotoWithGPS() {
+        GPSLocation loc = new GPSLocation(38.7, -9.1, "Lisboa");
+        PhotoMetadata meta = new PhotoMetadata(loc, LocalDateTime.now(), "IPhone 11", "Apple");
+        Photo photo = new Photo("Título", LocalDateTime.now(), meta, new File("/photos/Cars.jpg"));
 
-	@Test
-	void testToggleFavourite() {
-		LocalDateTime expectedCapturedDate = LocalDateTime.of(2024, 1, 1, 0, 0);
-		PhotoMetadata meta = new PhotoMetadata(java.util.Optional.empty(), expectedCapturedDate, "test camara",
-				"test manufaturer");
-		File expectedFile = new File("test.jpg");
-		String expectedTitle = "Test Photo";
-		LocalDateTime expectedAddedDate = LocalDateTime.now();
-		Photo photo = new Photo(expectedTitle, expectedAddedDate, meta, expectedFile);
+        Optional<? extends GPSCoordinates> actualPlace = photo.getPlace();
 
-		photo.toggleFavourite();
-		boolean isFavouriteAfterToggle1 = photo.isFavourite();
-		photo.toggleFavourite();
-		boolean isFavouriteAfterToggle2 = photo.isFavourite();
+        assertTrue(actualPlace.isPresent());
+        assertEquals("Lisboa", ((GPSLocation) actualPlace.get()).description());
+    }
 
-		// Assert
-		assertTrue(isFavouriteAfterToggle1);
-		assertFalse(isFavouriteAfterToggle2);
-	}
+    @Test
+    void testToggleFavourite() {
+        LocalDateTime expectedCapturedDate = LocalDateTime.of(2024, 1, 1, 0, 0);
+        PhotoMetadata meta = new PhotoMetadata(java.util.Optional.empty(), expectedCapturedDate, "test camara",
+                "test manufaturer");
+        File expectedFile = new File("test.jpg");
+        String expectedTitle = "Test Photo";
+        LocalDateTime expectedAddedDate = LocalDateTime.now();
+        Photo photo = new Photo(expectedTitle, expectedAddedDate, meta, expectedFile);
 
-	@Test
-	void testSize() { // requires the use of a mock file class
-		LocalDateTime expectedCapturedDate = LocalDateTime.of(2024, 1, 1, 0, 0);
-		PhotoMetadata meta = new PhotoMetadata(java.util.Optional.empty(), expectedCapturedDate, "test camara",
-				"test manufaturer");
-		long expectedSize = 1024;
-		MockFile expectedFile = new MockFile("test.jpg", expectedSize);
-		String expectedTitle = "Test Photo";
-		LocalDateTime expectedAddedDate = LocalDateTime.now();
-		//COMPLETE METHOD
-	}
+        photo.toggleFavourite();
+        boolean isFavouriteAfterToggle1 = photo.isFavourite();
+        photo.toggleFavourite();
+        boolean isFavouriteAfterToggle2 = photo.isFavourite();
 
-	@Test
-	void testNoMatches() {
-		String regexp = "Exp.*";
-		PhotoMetadata meta = new PhotoMetadata(java.util.Optional.empty(), LocalDateTime.now(), "", "");
-		Photo photo = new Photo("Test Photo", LocalDateTime.now(), meta, new File("test.jpg"));
+        // Assert
+        assertTrue(isFavouriteAfterToggle1);
+        assertFalse(isFavouriteAfterToggle2);
+    }
 
-		boolean matches = photo.matches(regexp);
-		assertFalse(matches);
-	}
+    @Test
+    void testSize() { // requires the use of a mock file class
+        LocalDateTime expectedCapturedDate = LocalDateTime.of(2024, 1, 1, 0, 0);
+        PhotoMetadata meta = new PhotoMetadata(java.util.Optional.empty(), expectedCapturedDate, "test camara",
+                "test manufaturer");
+        long expectedSize = 1024;
+        MockFile expectedFile = new MockFile("test.jpg", expectedSize);
+        String expectedTitle = "Test Photo";
+        LocalDateTime expectedAddedDate = LocalDateTime.now();
+        // COMPLETE METHOD
+    }
 
-	@Test
-	void testMatchesTitle() {
-		//COMPLETE METHOD
-	}
+    @Test
+    void testNoMatches() {
+        String regexp = "Exp.*";
+        PhotoMetadata meta = new PhotoMetadata(java.util.Optional.empty(), LocalDateTime.now(), "", "");
+        Photo photo = new Photo("Test Photo", LocalDateTime.now(), meta, new File("test.jpg"));
 
-	@Test
-	void testMatchesFile() {
-		//COMPLETE METHOD
-	}
+        boolean matches = photo.matches(regexp);
+        assertFalse(matches);
+    }
 
-	@Test
-	void testEquals() {
-		File file1 = new File("test1.jpg");
-		File file2 = new File("test2.jpg");
-		File file3 = new File("test1.jpg");
+    @Test
+    void testMatchesTitle() {
+        // COMPLETE METHOD
+    }
 
-		//COMPLETE METHOD
-	}
+    @Test
+    void testMatchesFile() {
+        // COMPLETE METHOD
+    }
 
-	@Test
-	void testHashCode() {
-		File file1 = new File("test1.jpg");
-		File file2 = new File("test2.jpg");
+    @Test
+    void testEquals() {
+        File file1 = new File("test1.jpg");
+        File file2 = new File("test2.jpg");
+        File file3 = new File("test1.jpg");
 
-		//COMPLETE METHOD
-	}
+        // COMPLETE METHOD
+    }
+
+    @Test
+    void testHashCode() {
+        File file1 = new File("test1.jpg");
+        File file2 = new File("test2.jpg");
+
+        // COMPLETE METHOD
+    }
 
 }
