@@ -4,7 +4,6 @@ import java.util.*;
 import leiphotos.domain.facade.IPhoto;
 import leiphotos.domain.core.events.*;
 import leiphotos.utils.AbsSubject;
-import leiphotos.utils.Event;
 
 /**
  * Implementação de uma biblioteca principal que notifica observadores
