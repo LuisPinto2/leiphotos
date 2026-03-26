@@ -1,7 +1,9 @@
 package leiphotos.domain.core;
 
 import java.time.LocalDateTime;
+import java.util.Optional;
 
+import leiphotos.domain.facade.GPSCoordinates;
 import leiphotos.utils.RegExpMatchable;
 
 /**
@@ -15,7 +17,8 @@ import leiphotos.utils.RegExpMatchable;
  * @requires location != null && date != null && camera != null && manufacturer
  *           != null
  */
-public record PhotoMetadata(GPSLocation location, LocalDateTime date, String camera, String manufacturer)
+public record PhotoMetadata(Optional<? extends GPSLocation> location, LocalDateTime date, String camera,
+        String manufacturer)
         implements RegExpMatchable {
 
     public PhotoMetadata {
@@ -26,9 +29,16 @@ public record PhotoMetadata(GPSLocation location, LocalDateTime date, String cam
 
     @Override
     public boolean matches(String regexp) {
-        return ((RegExpMatchable) location).matches(regexp) ||
-                camera.matches(regexp) ||
-                manufacturer.matches(regexp); // Lógica "OR" pois em pesquisas interessa UM dos campos
+        boolean locationMatch = false;
+
+        if (location.isPresent()) {
+            GPSCoordinates loc = location.get();
+            if (loc instanceof RegExpMatchable) {
+                locationMatch = ((RegExpMatchable) loc).matches(regexp);
+            }
+        }
+        return locationMatch || camera.matches(regexp) || manufacturer.matches(regexp); // Lógica "OR" pois em pesquisas
+                                                                                        // interessa UM dos campos
     }
 
 }

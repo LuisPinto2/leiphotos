@@ -41,7 +41,7 @@ public enum PhotoFactory {
             LocalDateTime date = reader.getDate();
             String camera = reader.getCamera();
             String manufacturer = reader.getManufacturer();
-            double[] coords = reader.getGpsLocation(); // result[0] is longitude and result[1] is latitude
+            double[] coords = reader.getGpsLocation(); // result[0] longitude, result[1] latitude
 
             // Criar a localização GPS se houverem dados para tal
             GPSLocation location = null;
@@ -51,7 +51,7 @@ public enum PhotoFactory {
                 location = new GPSLocation(coords[1], coords[0], ""); // (Latitude, Longitude, Descrição)
             }
 
-            PhotoMetadata metadata = new PhotoMetadata(location, date, camera, manufacturer);
+            PhotoMetadata metadata = new PhotoMetadata(java.util.Optional.of(location), date, camera, manufacturer);
             return new Photo(title, LocalDateTime.now(), metadata, f); // (title, dateAddedToLib, metadata, File
                                                                        // pathToFile)
         } catch (JpegMetadataException e) {

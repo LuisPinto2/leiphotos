@@ -2,6 +2,7 @@ package leiphotos.domain.core;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.File;
@@ -42,14 +43,35 @@ class PhotoTest {
 
     @Test
     void testCreatePhotoWithGPS() {
-        GPSLocation loc = new GPSLocation(38.7, -9.1, "Lisboa");
-        PhotoMetadata meta = new PhotoMetadata(loc, LocalDateTime.now(), "IPhone 11", "Apple");
-        Photo photo = new Photo("Título", LocalDateTime.now(), meta, new File("/photos/Cars.jpg"));
+        LocalDateTime expectedCapturedDate = LocalDateTime.of(2024, 1, 1, 0, 0);
+
+        double expectedLat = 38.755821;
+        double expectedLon = -9.156157;
+        String expectedDesc = "Lisboa, FCUL";
+
+        GPSLocation expectedLoc = new GPSLocation(expectedLat, expectedLon, expectedDesc);
+
+        PhotoMetadata meta = new PhotoMetadata(Optional.of(expectedLoc), expectedCapturedDate, "test camara",
+                "test manufaturer");
+        File expectedFile = new File("test.jpg");
+        String expectedTitle = "Test Photo";
+        LocalDateTime expectedAddedDate = LocalDateTime.now();
+        Photo photo = new Photo(expectedTitle, expectedAddedDate, meta, expectedFile);
+
+        LocalDateTime actualCapturedDate = photo.capturedDate();
+        assertEquals(expectedCapturedDate, actualCapturedDate);
+
+        LocalDateTime actualAddedDate = photo.addedDate();
+        assertEquals(expectedAddedDate, actualAddedDate);
+
+        boolean isFavourite = photo.isFavourite();
+        assertFalse(isFavourite);
+
+        String actualTitle = photo.title();
+        assertEquals(expectedTitle, actualTitle);
 
         Optional<? extends GPSCoordinates> actualPlace = photo.getPlace();
-
-        assertTrue(actualPlace.isPresent());
-        assertEquals("Lisboa", ((GPSLocation) actualPlace.get()).description());
+        assertEquals(Optional.of(expectedLoc), actualPlace);
     }
 
     @Test
@@ -81,7 +103,11 @@ class PhotoTest {
         MockFile expectedFile = new MockFile("test.jpg", expectedSize);
         String expectedTitle = "Test Photo";
         LocalDateTime expectedAddedDate = LocalDateTime.now();
-        // COMPLETE METHOD
+
+        Photo photo = new Photo(expectedTitle, expectedAddedDate, meta, expectedFile);
+        long actualSize = photo.size();
+
+        assertEquals(expectedSize, actualSize);
     }
 
     @Test
@@ -96,12 +122,31 @@ class PhotoTest {
 
     @Test
     void testMatchesTitle() {
-        // COMPLETE METHOD
+        String expectedTitle = "Férias";
+        LocalDateTime now = LocalDateTime.now();
+
+        PhotoMetadata meta = new PhotoMetadata(Optional.empty(), now, "", "");
+        Photo photo = new Photo(expectedTitle, now, meta, new File("ferias.jpg"));
+
+        String regexp = "Férias.*";
+
+        boolean matches = photo.matches(regexp);
+
+        assertTrue(matches);
     }
 
     @Test
     void testMatchesFile() {
-        // COMPLETE METHOD
+        String fileName = "ferias_2026.jpg";
+        File expectedFile = new File(fileName);
+
+        PhotoMetadata meta = new PhotoMetadata(Optional.empty(), LocalDateTime.now(), "", "");
+        Photo photo = new Photo("Unrelated", LocalDateTime.now(), meta, expectedFile);
+
+        String regexp = ".*2026.*";
+        boolean matches = photo.matches(regexp);
+
+        assertTrue(matches);
     }
 
     @Test
@@ -110,15 +155,32 @@ class PhotoTest {
         File file2 = new File("test2.jpg");
         File file3 = new File("test1.jpg");
 
-        // COMPLETE METHOD
+        PhotoMetadata meta = new PhotoMetadata(Optional.empty(), LocalDateTime.now(), "IPhone", "Apple");
+
+        Photo p1 = new Photo("Foto A", LocalDateTime.now(), meta, file1);
+        Photo p2 = new Photo("Foto B", LocalDateTime.now(), meta, file2);
+        Photo p3 = new Photo("Foto C", LocalDateTime.now(), meta, file3);
+
+        assertEquals(p1, p3, "Fotos com o mesmo ficheiro devem ser consideradas iguais.");
+        assertNotEquals(p1, p2, "Fotos com ficheiros diferentes não devem ser iguais.");
+        assertEquals(p1, p1);
+        assertNotEquals(null, p1, "Uma foto não pode ser igual a null.");
     }
 
     @Test
     void testHashCode() {
         File file1 = new File("test1.jpg");
         File file2 = new File("test2.jpg");
+        File file3 = new File("test1.jpg");
 
-        // COMPLETE METHOD
+        PhotoMetadata meta = new PhotoMetadata(Optional.empty(), LocalDateTime.now(), "Cam", "Man");
+
+        Photo p1 = new Photo("Foto A", LocalDateTime.now(), meta, file1);
+        Photo p2 = new Photo("Foto B", LocalDateTime.now(), meta, file2);
+        Photo p3 = new Photo("Foto C", LocalDateTime.now(), meta, file3);
+
+        assertEquals(p1.hashCode(), p3.hashCode(), "Fotos com o mesmo ficheiro devem ter o mesmo hashCode.");
+        assertNotEquals(p1.hashCode(), p2.hashCode(), "Fotos com ficheiros diferentes devem ter hashCodes diferentes.");
     }
 
 }

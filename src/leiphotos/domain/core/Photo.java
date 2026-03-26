@@ -67,7 +67,7 @@ public class Photo implements IPhoto, RegExpMatchable {
     // devolve Optional.empty()
     @Override
     public Optional<? extends GPSCoordinates> getPlace() {
-        return Optional.of(metadata.location());
+        return metadata.location();
     }
 
     @Override
@@ -82,6 +82,23 @@ public class Photo implements IPhoto, RegExpMatchable {
 
     @Override
     public boolean matches(String regexp) {
-        return title.matches(regexp) || metadata.matches(regexp);
+        return title.matches(regexp) || metadata.matches(regexp) || file().getName().matches(regexp);
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+        Photo other = (Photo) obj;
+        return java.util.Objects.equals(this.file(), other.file());
+    }
+
+    @Override
+    public int hashCode() {
+        return java.util.Objects.hash(this.file());
     }
 }
