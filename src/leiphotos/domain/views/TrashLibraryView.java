@@ -5,18 +5,20 @@ import leiphotos.domain.facade.IPhoto;
 import leiphotos.domain.core.TrashLibrary;
 
 /**
- * Vista sobre a TrashLibrary. 
- * A responsabilidade de filtrar quais as fotos do lixo que aparecem
- * é desta classe, através do predicado recebido.
+ * Vista sobre a TrashLibrary (biblioteca de lixo).
+ * Permite visualizar um subconjunto de fotos removidas.
  */
 public class TrashLibraryView extends ALibraryView {
 
     /**
-     * Construtor da TrashLibraryView.
-     * @param library A biblioteca a que a vista se refere.
-     * @param filter O predicado que decide se uma foto do lixo aparece nesta vista.
+     * Constrói uma nova vista do lixo.
+     * 
+     * @param trashLibrary A instância que contém as fotos removidas.
+     * @param filter       O predicado que decide se uma foto do lixo aparece nesta
+     *                     vista.
+     * @requires trashLibrary != null && filter != null
      */
-    public TrashLibraryView(TrashLibrary library, Predicate<IPhoto> filter) {
-        super(library, filter);
+    public TrashLibraryView(TrashLibrary trashLibrary, Predicate<IPhoto> filter) {
+        super(trashLibrary, filter);
     }
 }
