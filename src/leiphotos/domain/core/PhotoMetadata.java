@@ -33,8 +33,8 @@ public record PhotoMetadata(Optional<? extends GPSLocation> location, LocalDateT
 
         if (location.isPresent()) {
             GPSCoordinates loc = location.get();
-            if (loc instanceof RegExpMatchable) {
-                locationMatch = ((RegExpMatchable) loc).matches(regexp);
+            if (loc instanceof RegExpMatchable matchable) {
+                locationMatch = matchable.matches(regexp);
             }
         }
         return locationMatch || camera.matches(regexp) || manufacturer.matches(regexp); // Lógica "OR" pois em pesquisas

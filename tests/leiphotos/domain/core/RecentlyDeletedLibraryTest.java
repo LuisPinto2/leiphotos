@@ -15,8 +15,12 @@ import leiphotos.domain.facade.IPhoto;
 
 class RecentlyDeletedLibraryTest {
 
-    private static final int MILISSECONDS_IN_TRASH = 2000; // CHANGE ME
-    private static final int MILISSECONDS_TO_CHECK = 1000; // CHANGE ME
+    private static final long MILISSECONDS_IN_TRASH = 2000; // CHANGE ME
+    private static final long MILISSECONDS_TO_CHECK = 1000; // CHANGE ME
+
+    private static final String TEST_JPG = "Test.jpg";
+    private static final String ONE_JPG = "One.jpg";
+    private static final String TWO_JPG = "Two.jpg";
 
     private RecentlyDeletedLibrary library;
 
@@ -27,7 +31,7 @@ class RecentlyDeletedLibraryTest {
 
     @Test
     void testAddPhoto() {
-        MockPhoto photo = new MockPhoto(new File("Test.jpg"));
+        MockPhoto photo = new MockPhoto(new File(TEST_JPG));
 
         assertTrue(library.addPhoto(photo));
         assertTrue(library.getPhotos().contains(photo));
@@ -36,7 +40,7 @@ class RecentlyDeletedLibraryTest {
 
     @Test
     void testAddExistingPhoto() {
-        MockPhoto photo = new MockPhoto(new File("Test.jpg"));
+        MockPhoto photo = new MockPhoto(new File(TEST_JPG));
 
         assertTrue(library.addPhoto(photo), "A primeira inserção deve ter sucesso");
 
@@ -48,7 +52,7 @@ class RecentlyDeletedLibraryTest {
 
     @Test
     void testDeletePhoto() {
-        MockPhoto photo = new MockPhoto(new File("Test.jpg"));
+        MockPhoto photo = new MockPhoto(new File(TEST_JPG));
         library.addPhoto(photo);
 
         assertEquals(1, library.getNumberOfPhotos(), "A biblioteca deve ter 1 foto antes de apagar.");
@@ -62,8 +66,8 @@ class RecentlyDeletedLibraryTest {
 
     @Test
     void testDeleteNotExistingPhoto() {
-        MockPhoto photo1 = new MockPhoto(new File("One.jpg"));
-        MockPhoto photo2 = new MockPhoto(new File("Two.jpg"));
+        MockPhoto photo1 = new MockPhoto(new File(ONE_JPG));
+        MockPhoto photo2 = new MockPhoto(new File(TWO_JPG));
         library.addPhoto(photo1);
 
         boolean deleted = library.deletePhoto(photo2);
@@ -75,8 +79,8 @@ class RecentlyDeletedLibraryTest {
 
     @Test
     void testDeleteAll() {
-        MockPhoto photo1 = new MockPhoto(new File("One.jpg"));
-        MockPhoto photo2 = new MockPhoto(new File("Two.jpg"));
+        MockPhoto photo1 = new MockPhoto(new File(ONE_JPG));
+        MockPhoto photo2 = new MockPhoto(new File(TWO_JPG));
         library.addPhoto(photo1);
         library.addPhoto(photo2);
 
@@ -118,8 +122,8 @@ class RecentlyDeletedLibraryTest {
 
     @Test
     void testAutomaticDelete() throws InterruptedException {
-        MockPhoto photo1 = new MockPhoto(new File("One.jpg"));
-        MockPhoto photo2 = new MockPhoto(new File("Two.jpg"));
+        MockPhoto photo1 = new MockPhoto(new File(ONE_JPG));
+        MockPhoto photo2 = new MockPhoto(new File(TWO_JPG));
         library.addPhoto(photo1);
         library.addPhoto(photo2);
         Thread.sleep(MILISSECONDS_IN_TRASH);
@@ -132,8 +136,8 @@ class RecentlyDeletedLibraryTest {
 
     @Test
     void testAutomaticDeleteNoEffectTooSoon() throws InterruptedException {
-        MockPhoto photo1 = new MockPhoto(new File("One.jpg"));
-        MockPhoto photo2 = new MockPhoto(new File("Two.jpg"));
+        MockPhoto photo1 = new MockPhoto(new File(ONE_JPG));
+        MockPhoto photo2 = new MockPhoto(new File(TWO_JPG));
         library.addPhoto(photo1);
         library.addPhoto(photo2);
 
@@ -152,8 +156,8 @@ class RecentlyDeletedLibraryTest {
 
     @Test
     void testAutomaticDeleteNoEffectCheckedJustBefore() throws InterruptedException {
-        MockPhoto photo1 = new MockPhoto(new File("One.jpg"));
-        MockPhoto photo2 = new MockPhoto(new File("Two.jpg"));
+        MockPhoto photo1 = new MockPhoto(new File(ONE_JPG));
+        MockPhoto photo2 = new MockPhoto(new File(TWO_JPG));
         library.addPhoto(photo1);
         library.addPhoto(photo2);
         Thread.sleep(MILISSECONDS_TO_CHECK);
@@ -168,8 +172,8 @@ class RecentlyDeletedLibraryTest {
 
     @Test
     void testAutomaticDeleteEffectCheckedJustAfter() throws InterruptedException {
-        MockPhoto photo1 = new MockPhoto(new File("One.jpg"));
-        MockPhoto photo2 = new MockPhoto(new File("Two.jpg"));
+        MockPhoto photo1 = new MockPhoto(new File(ONE_JPG));
+        MockPhoto photo2 = new MockPhoto(new File(TWO_JPG));
         library.addPhoto(photo1);
         library.addPhoto(photo2);
 

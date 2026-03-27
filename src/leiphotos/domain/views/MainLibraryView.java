@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.function.Predicate;
-import java.util.stream.Collectors;
 
 import leiphotos.domain.facade.IPhoto;
 import leiphotos.domain.core.MainLibrary;
@@ -72,6 +71,6 @@ public class MainLibraryView extends ALibraryView implements Listener<PhotoLibra
         // Em vez de ir à library, procurar na cache (já filtrada e ordenada)
         return this.cache.stream()
                 .filter(p -> p.matches(regexp))
-                .collect(Collectors.toList());
+                .toList();
     }
 }

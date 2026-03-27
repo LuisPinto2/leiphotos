@@ -10,7 +10,7 @@ public abstract class AAlbum implements IAlbum {
     private final String name;
     protected Set<IPhoto> photos;
 
-    public AAlbum(String name) {
+    protected AAlbum(String name) {
         this.name = name;
         this.photos = new LinkedHashSet<>();
     }

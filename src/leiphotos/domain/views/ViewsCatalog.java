@@ -1,6 +1,6 @@
 package leiphotos.domain.views;
 
-import java.util.HashMap;
+import java.util.EnumMap;
 import java.util.Map;
 import leiphotos.domain.facade.ViewsType;
 
@@ -11,13 +11,13 @@ import leiphotos.domain.facade.ViewsType;
 public class ViewsCatalog implements IViewsCatalog {
 
     // Map que guarda as instâncias das vistas (Main, Trash, etc.)
-    private Map<ViewsType, ILibraryView> views;
+    private final Map<ViewsType, ILibraryView> views;
 
     /**
      * Construtor do catálogo.
      */
     public ViewsCatalog() {
-        this.views = new HashMap<>();
+        this.views = new EnumMap<>(ViewsType.class);
     }
 
     /**

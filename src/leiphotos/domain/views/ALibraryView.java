@@ -3,7 +3,6 @@ package leiphotos.domain.views;
 import java.util.Comparator;
 import java.util.List;
 import java.util.function.Predicate;
-import java.util.stream.Collectors;
 
 import leiphotos.domain.facade.IPhoto;
 import leiphotos.domain.core.Library;
@@ -25,7 +24,7 @@ public abstract class ALibraryView implements ILibraryView {
      * @param filter  O predicado que indica se uma foto pertence à vista
      * @requires library != null && filter != null
      */
-    public ALibraryView(Library library, Predicate<IPhoto> filter) {
+    protected ALibraryView(Library library, Predicate<IPhoto> filter) {
         this.library = library;
         this.filter = filter;
 
@@ -48,7 +47,7 @@ public abstract class ALibraryView implements ILibraryView {
         return library.getPhotos().stream() // Faz uma stream
                 .filter(filter) // Verifica se fotos pertencem à vista
                 .sorted(comparator) // Compara os tamanhos das fotos que "sobreviveram"
-                .collect(Collectors.toList()); // Coloca as fotos dentro de uma List<IPhoto>
+                .toList(); // Coloca as fotos dentro de uma List<IPhoto>
     }
 
     @Override
@@ -56,6 +55,6 @@ public abstract class ALibraryView implements ILibraryView {
         return library.getMatches(regexp).stream() // Devolve apenas as fotos que fazem match
                 .filter(filter)
                 .sorted(comparator)
-                .collect(Collectors.toList());
+                .toList();
     }
 }

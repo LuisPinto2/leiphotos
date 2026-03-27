@@ -12,7 +12,7 @@ public abstract class ATrashLibrary implements TrashLibrary {
 
     protected List<IPhoto> trashPhotos;
 
-    public ATrashLibrary() {
+    protected ATrashLibrary() {
         this.trashPhotos = new ArrayList<>();
     }
 

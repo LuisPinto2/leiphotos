@@ -15,13 +15,18 @@ import leiphotos.domain.facade.GPSCoordinates;
 
 class PhotoTest {
 
+    private static final String TEST_JPG = "test.jpg";
+    private static final String TEST_PHOTO_TITLE = "Test Photo";
+    private static final String TEST_CAMERA = "test camera";
+    private static final String TEST_MANUFACTURER = "test manufacturer";
+
     @Test
     void testCreatePhotoWithoutGPS() {
         LocalDateTime expectedCapturedDate = LocalDateTime.of(2024, 1, 1, 0, 0);
-        PhotoMetadata meta = new PhotoMetadata(java.util.Optional.empty(), expectedCapturedDate, "test camara",
-                "test manufaturer");
-        File expectedFile = new File("test.jpg");
-        String expectedTitle = "Test Photo";
+        PhotoMetadata meta = new PhotoMetadata(java.util.Optional.empty(), expectedCapturedDate, TEST_CAMERA,
+                TEST_MANUFACTURER);
+        File expectedFile = new File(TEST_JPG);
+        String expectedTitle = TEST_PHOTO_TITLE;
         LocalDateTime expectedAddedDate = LocalDateTime.now();
         Photo photo = new Photo(expectedTitle, expectedAddedDate, meta, expectedFile);
 
@@ -51,10 +56,10 @@ class PhotoTest {
 
         GPSLocation expectedLoc = new GPSLocation(expectedLat, expectedLon, expectedDesc);
 
-        PhotoMetadata meta = new PhotoMetadata(Optional.of(expectedLoc), expectedCapturedDate, "test camara",
-                "test manufaturer");
-        File expectedFile = new File("test.jpg");
-        String expectedTitle = "Test Photo";
+        PhotoMetadata meta = new PhotoMetadata(Optional.of(expectedLoc), expectedCapturedDate, TEST_CAMERA,
+                TEST_MANUFACTURER);
+        File expectedFile = new File(TEST_JPG);
+        String expectedTitle = TEST_PHOTO_TITLE;
         LocalDateTime expectedAddedDate = LocalDateTime.now();
         Photo photo = new Photo(expectedTitle, expectedAddedDate, meta, expectedFile);
 
@@ -77,10 +82,10 @@ class PhotoTest {
     @Test
     void testToggleFavourite() {
         LocalDateTime expectedCapturedDate = LocalDateTime.of(2024, 1, 1, 0, 0);
-        PhotoMetadata meta = new PhotoMetadata(java.util.Optional.empty(), expectedCapturedDate, "test camara",
-                "test manufaturer");
-        File expectedFile = new File("test.jpg");
-        String expectedTitle = "Test Photo";
+        PhotoMetadata meta = new PhotoMetadata(java.util.Optional.empty(), expectedCapturedDate, TEST_CAMERA,
+                TEST_MANUFACTURER);
+        File expectedFile = new File(TEST_JPG);
+        String expectedTitle = TEST_PHOTO_TITLE;
         LocalDateTime expectedAddedDate = LocalDateTime.now();
         Photo photo = new Photo(expectedTitle, expectedAddedDate, meta, expectedFile);
 
@@ -97,11 +102,11 @@ class PhotoTest {
     @Test
     void testSize() { // requires the use of a mock file class
         LocalDateTime expectedCapturedDate = LocalDateTime.of(2024, 1, 1, 0, 0);
-        PhotoMetadata meta = new PhotoMetadata(java.util.Optional.empty(), expectedCapturedDate, "test camara",
-                "test manufaturer");
+        PhotoMetadata meta = new PhotoMetadata(java.util.Optional.empty(), expectedCapturedDate, TEST_CAMERA,
+                TEST_MANUFACTURER);
         long expectedSize = 1024;
-        MockFile expectedFile = new MockFile("test.jpg", expectedSize);
-        String expectedTitle = "Test Photo";
+        MockFile expectedFile = new MockFile(TEST_JPG, expectedSize);
+        String expectedTitle = TEST_PHOTO_TITLE;
         LocalDateTime expectedAddedDate = LocalDateTime.now();
 
         Photo photo = new Photo(expectedTitle, expectedAddedDate, meta, expectedFile);
@@ -114,7 +119,7 @@ class PhotoTest {
     void testNoMatches() {
         String regexp = "Exp.*";
         PhotoMetadata meta = new PhotoMetadata(java.util.Optional.empty(), LocalDateTime.now(), "", "");
-        Photo photo = new Photo("Test Photo", LocalDateTime.now(), meta, new File("test.jpg"));
+        Photo photo = new Photo(TEST_PHOTO_TITLE, LocalDateTime.now(), meta, new File(TEST_JPG));
 
         boolean matches = photo.matches(regexp);
         assertFalse(matches);
@@ -151,9 +156,9 @@ class PhotoTest {
 
     @Test
     void testEquals() {
-        File file1 = new File("test1.jpg");
+        File file1 = new File(TEST_JPG);
         File file2 = new File("test2.jpg");
-        File file3 = new File("test1.jpg");
+        File file3 = new File(TEST_JPG);
 
         PhotoMetadata meta = new PhotoMetadata(Optional.empty(), LocalDateTime.now(), "IPhone", "Apple");
 
