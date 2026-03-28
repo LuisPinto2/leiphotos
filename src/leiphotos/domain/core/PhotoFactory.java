@@ -46,16 +46,14 @@ public enum PhotoFactory {
             // Criar a localização GPS se houverem dados para tal
             GPSLocation location = null;
             if (coords != null && coords.length == 2) {
-                // TODO: É necessário um construtor sem descrição? Se sim, o que fazer
-                // ao preencher as coordenadas
                 location = new GPSLocation(coords[1], coords[0], ""); // (Latitude, Longitude, Descrição)
             }
 
-            PhotoMetadata metadata = new PhotoMetadata(java.util.Optional.of(location), date, camera, manufacturer);
+            PhotoMetadata metadata = new PhotoMetadata(java.util.Optional.ofNullable(location), date, camera,
+                    manufacturer);
             return new Photo(title, LocalDateTime.now(), metadata, f); // (title, dateAddedToLib, metadata, File
                                                                        // pathToFile)
         } catch (JpegMetadataException e) {
-            // TODO: O que fazer se há um erro na leitura/extração dos metadados
             throw new RuntimeException("Não foi possível criar a foto: metadados inválidos.");
         }
     }

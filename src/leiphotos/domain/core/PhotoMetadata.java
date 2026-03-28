@@ -21,10 +21,17 @@ public record PhotoMetadata(Optional<? extends GPSLocation> location, LocalDateT
         String manufacturer)
         implements RegExpMatchable {
 
-    public PhotoMetadata {
+    public PhotoMetadata(Optional<? extends GPSLocation> location, LocalDateTime date, String camera,
+            String manufacturer) {
+
         if (date.isAfter(LocalDateTime.now())) {
             throw new IllegalArgumentException("A data da fotografia não pode ser após a data atual.");
         }
+
+        this.location = location;
+        this.date = date;
+        this.camera = (camera == null) ? "" : camera;
+        this.manufacturer = (manufacturer == null) ? "" : manufacturer;
     }
 
     @Override
@@ -37,6 +44,7 @@ public record PhotoMetadata(Optional<? extends GPSLocation> location, LocalDateT
                 locationMatch = matchable.matches(regexp);
             }
         }
+
         return locationMatch || camera.matches(regexp) || manufacturer.matches(regexp); // Lógica "OR" pois em pesquisas
                                                                                         // interessa UM dos campos
     }
