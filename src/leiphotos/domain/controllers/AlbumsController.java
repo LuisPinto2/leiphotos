@@ -70,7 +70,10 @@ public class AlbumsController implements IAlbumsController {
 
     @Override
     public boolean createSmartAlbum(String name, Predicate<IPhoto> criteria) {
-        return false; // TODO: Acabar este método
+        return false; // TODO: Devemos criar um novo tipo no domínio para suportar álbuns dinâmicos
+                      // (que se atualizam sozinhos via Predicate), ou a intenção é apenas criar um
+                      // Album normal que seja preenchido inicialmente com as fotos que passam no
+                      // filtro?
     }
 
     @Override

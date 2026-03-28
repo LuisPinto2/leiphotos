@@ -12,8 +12,6 @@ import leiphotos.utils.Listener;
 
 /**
  * Vista sobre a MainLibrary que mantém uma cache atualizada através de eventos.
- * TODO: Verificar se MainLibraryView deve mesmo implementar Listener<E>, pois
- * TODO: no diagrama está ao contrário
  */
 public class MainLibraryView extends ALibraryView implements Listener<PhotoLibraryEvent> {
 

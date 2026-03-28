@@ -2,6 +2,10 @@ package leiphotos.domain.views;
 
 import java.util.EnumMap;
 import java.util.Map;
+
+import leiphotos.domain.core.MainLibrary;
+import leiphotos.domain.core.TrashLibrary;
+import leiphotos.domain.facade.IPhoto;
 import leiphotos.domain.facade.ViewsType;
 
 /**
@@ -16,20 +20,13 @@ public class ViewsCatalog implements IViewsCatalog {
     /**
      * Construtor do catálogo.
      */
-    public ViewsCatalog() {
+    public ViewsCatalog(MainLibrary mainLib, TrashLibrary trashLib) {
         this.views = new EnumMap<>(ViewsType.class);
-    }
 
-    /**
-     * // TODO: Não sei se é suposto existir
-     * Método auxiliar que regista uma vista no catálogo associada a um tipo.
-     * 
-     * @param type O tipo da vista (MAIN, TRASH...)
-     * @param view A instância da vista
-     * @requires type != null && view != null
-     */
-    public void addView(ViewsType type, ILibraryView view) {
-        this.views.put(type, view);
+        this.views.put(ViewsType.ALL_MAIN, new MainLibraryView(mainLib, p -> true));
+        this.views.put(ViewsType.ALL_TRASH, new TrashLibraryView(trashLib, p -> true));
+        this.views.put(ViewsType.FAVOURITES, new MainLibraryView(mainLib, IPhoto::isFavourite)); // O mesmo que p ->
+                                                                                                 // p.isFavourite()
     }
 
     @Override
