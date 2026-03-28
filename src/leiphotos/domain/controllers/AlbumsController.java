@@ -13,11 +13,11 @@ import leiphotos.domain.facade.IPhoto;
 public class AlbumsController implements IAlbumsController {
 
     private final IAlbumsCatalog albumsCatalog;
-    private String AlbumNome;
+    private String albumNome;
 
     public AlbumsController(IAlbumsCatalog albumsCatalog) {
         this.albumsCatalog = albumsCatalog;
-        this.AlbumNome = null;
+        this.albumNome = null;
     }
 
     @Override
@@ -27,53 +27,54 @@ public class AlbumsController implements IAlbumsController {
 
     @Override
     public void removeAlbum() {
-        if (AlbumNome != null) {
-            albumsCatalog.deleteAlbum(AlbumNome);
-            AlbumNome = null;
+        // Se está um album selecionado, apaga-o
+        if (albumNome != null) {
+            albumsCatalog.deleteAlbum(albumNome);
+            albumNome = null; // Desseleciona o álbum apagado
         }
     }
 
     @Override
     public void selectAlbum(String name) {
         if (albumsCatalog.containsAlbum(name)) {
-            this.AlbumNome = name;
+            this.albumNome = name;
         }
     }
 
     @Override
     public void addPhotos(Set<IPhoto> selectedPhotos) {
-        if (AlbumNome != null) {
-            albumsCatalog.addPhotos(AlbumNome, selectedPhotos);
+        if (albumNome != null) {
+            albumsCatalog.addPhotos(albumNome, selectedPhotos);
         }
     }
 
     @Override
     public void removePhotos(Set<IPhoto> selectedPhotos) {
-        if (AlbumNome != null) {
-            albumsCatalog.removePhotos(AlbumNome, selectedPhotos);
+        if (albumNome != null) {
+            albumsCatalog.removePhotos(albumNome, selectedPhotos);
         }
     }
 
     @Override
     public List<IPhoto> getPhotos() {
-        if (AlbumNome == null) {
+        if (albumNome == null) {
             return new ArrayList<>();
         }
-        return albumsCatalog.getPhotos(AlbumNome);
+        return albumsCatalog.getPhotos(albumNome);
     }
 
     @Override
     public Optional<String> getSelectedAlbum() {
-        return Optional.ofNullable(AlbumNome);
+        return Optional.ofNullable(albumNome); // ofNullable pois albumNome pode ser null
     }
 
     @Override
     public boolean createSmartAlbum(String name, Predicate<IPhoto> criteria) {
-        return false; 
+        return false; // TODO: Acabar este método
     }
 
     @Override
-    public Set<String> getAlbumNames() { 
+    public Set<String> getAlbumNames() {
         return albumsCatalog.getAlbumsNames();
     }
 
