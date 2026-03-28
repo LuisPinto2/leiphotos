@@ -31,16 +31,10 @@ public class LibrariesController implements ILibrariesController {
     public Optional<IPhoto> importPhoto(String title, String pathToPhotoFile) {
         try {
             IPhoto newPhoto = PhotoFactory.INSTANCE.createPhoto(title, pathToPhotoFile);
-            if (mainLib.addPhoto(newPhoto)) {
-                return Optional.of(newPhoto);
-            }
+            return mainLib.addPhoto(newPhoto) ? Optional.of(newPhoto) : Optional.empty();
         } catch (FileNotFoundException e) {
-
-            return Optional.empty();
-        } catch (RuntimeException e) {
             return Optional.empty();
         }
-        return Optional.empty();
     }
 
     @Override
