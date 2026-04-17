@@ -59,4 +59,19 @@ public abstract class ALibraryView implements ILibraryView {
                 .sorted(comparator)
                 .toList();
     }
+
+    // Dentro de leiphotos.domain.views.ALibraryView.java
+
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("***** VIEW ").append(this.type).append(": ")
+                .append(this.numberOfPhotos()).append(" photos *****");
+
+        for (IPhoto p : this.getPhotos()) {
+            sb.append("\n").append(p.file().getPath().replace("\\", "/"));
+        }
+
+        return sb.toString();
+    }
 }

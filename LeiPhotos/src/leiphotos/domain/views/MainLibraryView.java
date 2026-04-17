@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.function.Predicate;
 
 import leiphotos.domain.facade.IPhoto;
+import leiphotos.domain.facade.ViewsType;
 import leiphotos.domain.core.MainLibrary;
 import leiphotos.domain.core.events.PhotoLibraryEvent;
 import leiphotos.utils.Listener;
@@ -32,6 +33,12 @@ public class MainLibraryView extends ALibraryView implements Listener<PhotoLibra
 
         // Regista-se como listener da library para manter a cache atualizada
         library.registerListener(this);
+
+        if (filter.toString().contains("isFavourite")) {
+            this.type = ViewsType.FAVOURITES;
+        } else {
+            this.type = ViewsType.ALL_MAIN;
+        }
     }
 
     /**

@@ -20,5 +20,6 @@ public class TrashLibraryView extends ALibraryView {
      */
     public TrashLibraryView(TrashLibrary trashLibrary, Predicate<IPhoto> filter) {
         super(trashLibrary, filter);
+        this.type = leiphotos.domain.facade.ViewsType.ALL_TRASH;
     }
 }
