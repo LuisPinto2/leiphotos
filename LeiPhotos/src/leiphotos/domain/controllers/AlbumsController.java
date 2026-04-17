@@ -78,4 +78,8 @@ public class AlbumsController implements IAlbumsController {
         return albumsCatalog.getAlbumsNames();
     }
 
+    @Override
+    public String toString() {
+        return this.albumsCatalog.toString();
+    }
 }

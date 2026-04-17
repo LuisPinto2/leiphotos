@@ -38,23 +38,16 @@ public class ViewsCatalog implements IViewsCatalog {
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
+        sb.append("***** VIEWS *****\n");
 
-        ViewsType[] ordemAnexo = {
-                ViewsType.ALL_MAIN,
-                ViewsType.ALL_TRASH,
-                ViewsType.FAVOURITES,
-                ViewsType.MOST_RECENT
-        };
+        for (ILibraryView view : this.views.values()) {
 
-        for (int i = 0; i < ordemAnexo.length; i++) {
-            ILibraryView v = views.get(ordemAnexo[i]);
-            if (v != null) {
-                sb.append(v.toString());
-                if (i < ordemAnexo.length - 1) {
-                    sb.append("\n");
-                }
+            // Só aparece se tiver fotos
+            if (view.numberOfPhotos() > 0) {
+                sb.append("\n").append(view.toString()).append("\n");
             }
         }
+
         return sb.toString();
     }
 }

@@ -54,6 +54,6 @@ public class ViewsController implements IViewsController {
 
     @Override
     public String toString() {
-        return "***** VIEWS *****\n" + viewsCatalog.toString();
+        return this.viewsCatalog.toString();
     }
 }

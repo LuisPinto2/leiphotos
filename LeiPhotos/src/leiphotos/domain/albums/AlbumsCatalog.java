@@ -84,4 +84,15 @@ public class AlbumsCatalog implements IAlbumsCatalog {
         return new TreeSet<>(this.albums.keySet());
     }
 
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("\n***** ALBUMS *****\n");
+
+        for (IAlbum album : this.albums.values()) {
+            sb.append("\n").append(album.toString());
+        }
+
+        return sb.toString();
+    }
 }

@@ -62,4 +62,19 @@ public abstract class AAlbum implements IAlbum {
          * Removed: Se a foto é apagada do dispositivo não deve ficar no álbum
          */
     }
+
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("***** Album ").append(this.name)
+                .append(": ").append(this.getPhotos().size()).append(" photos *****");
+
+        // Listagem dos paths das fotos
+        for (IPhoto p : this.getPhotos()) {
+            sb.append("\n").append(p.file().getPath().replace("\\", "/"));
+        }
+
+        sb.append("\n");
+        return sb.toString();
+    }
 }
