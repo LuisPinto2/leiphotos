@@ -2,6 +2,7 @@ package leiphotos.domain.core;
 
 import java.io.File;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.Optional;
 
 import leiphotos.domain.facade.GPSCoordinates;
@@ -100,5 +101,27 @@ public class Photo implements IPhoto, RegExpMatchable {
     @Override
     public int hashCode() {
         return java.util.Objects.hash(this.file());
+    }
+
+    /**
+     * Devolve os metadados da fotografia
+     * 
+     * @return Os metadados associados a esta foto
+     */
+    public PhotoMetadata getMetadata() {
+        return this.metadata;
+    }
+
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("File:").append(pathToFile.getPath()).append("\n");
+        sb.append(" Title:").append(title)
+                .append(" Added:").append(dateAddedToLib.format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm")))
+                .append(" Size:").append(String.format("%,d", size)).append("\n");
+        sb.append(" [").append(metadata.toString()).append("]");
+        if (isFavourite)
+            sb.append(" FAV");
+        return sb.toString();
     }
 }

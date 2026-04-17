@@ -65,4 +65,13 @@ public class LibrariesController implements ILibrariesController {
     public Iterable<IPhoto> getMatches(String regExp) {
         return mainLib.getMatches(regExp);
     }
+
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append(mainLib.toString());
+        sb.append("\n");
+        sb.append(trashLib.toString());
+        return sb.toString();
+    }
 }

@@ -218,7 +218,4 @@ class RecentlyDeletedLibraryTest {
         // tempo antigo que estava no mapa
         assertTrue(library.addPhoto(photo), "Deve ser possível readicionar a foto limpando o estado antigo.");
     }
-
-    // TODO: Adicionar mais testes?
-
 }

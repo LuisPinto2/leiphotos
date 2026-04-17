@@ -27,10 +27,34 @@ public class ViewsCatalog implements IViewsCatalog {
         this.views.put(ViewsType.ALL_TRASH, new TrashLibraryView(trashLib, p -> true));
         this.views.put(ViewsType.FAVOURITES, new MainLibraryView(mainLib, IPhoto::isFavourite)); // O mesmo que p ->
                                                                                                  // p.isFavourite()
+        this.views.put(ViewsType.MOST_RECENT, new RecentPhotosView(mainLib));
     }
 
     @Override
     public ILibraryView getView(ViewsType type) {
         return this.views.get(type);
+    }
+
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+
+        ViewsType[] ordemAnexo = {
+                ViewsType.ALL_MAIN,
+                ViewsType.ALL_TRASH,
+                ViewsType.FAVOURITES,
+                ViewsType.MOST_RECENT
+        };
+
+        for (int i = 0; i < ordemAnexo.length; i++) {
+            ILibraryView v = views.get(ordemAnexo[i]);
+            if (v != null) {
+                sb.append(v.toString());
+                if (i < ordemAnexo.length - 1) {
+                    sb.append("\n");
+                }
+            }
+        }
+        return sb.toString();
     }
 }

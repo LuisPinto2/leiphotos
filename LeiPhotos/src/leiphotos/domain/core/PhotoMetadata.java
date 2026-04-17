@@ -1,6 +1,7 @@
 package leiphotos.domain.core;
 
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.Optional;
 
 import leiphotos.domain.facade.GPSCoordinates;
@@ -49,4 +50,21 @@ public record PhotoMetadata(Optional<? extends GPSLocation> location, LocalDateT
                                                                                         // interessa UM dos campos
     }
 
+    @Override
+    public String toString() {
+        // Formatar loc se existir
+        String locStr = location.map(loc -> String.format("{Lat:%.2f Long:%.2f Desc:%s}",
+                loc.latitude(), loc.longitude(), loc.description())).orElse("No Location");
+
+        // Formatar data
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
+        String dateStr = (date != null) ? date.format(formatter) : "No Date";
+
+        // Montar string final
+        return String.format("[%s, %s, %s, %s]",
+                locStr,
+                dateStr,
+                camera != null ? camera : "",
+                manufacturer != null ? manufacturer : "");
+    }
 }

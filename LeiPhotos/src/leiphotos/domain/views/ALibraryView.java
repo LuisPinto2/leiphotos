@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.function.Predicate;
 
 import leiphotos.domain.facade.IPhoto;
+import leiphotos.domain.facade.ViewsType;
 import leiphotos.domain.core.Library;
 
 /**
@@ -15,6 +16,7 @@ public abstract class ALibraryView implements ILibraryView {
 
     protected Library library;
     protected Comparator<IPhoto> comparator;
+    protected ViewsType type;
     private Predicate<IPhoto> filter;
 
     /**
