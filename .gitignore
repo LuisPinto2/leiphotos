@@ -8,6 +8,7 @@
 bin/
 out/
 target/
+.settings/
 
 # IDE files
 *.iml
